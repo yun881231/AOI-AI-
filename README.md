@@ -24,7 +24,26 @@
    
    會發現雖然有正確的抓出實際缺陷，但有許多的Overkill誤判，因此會先使用面積濾掉一些小面積的Overkill，至於其他Overkill則用AI的方式濾掉。
    
-## 先使用AI的Anomaly Detection濾掉一部分的Overkill
+## 使用AI的Anomaly Detection濾掉一部分的Overkill
 1. 準備正樣本資料
    Anomaly Detection訓練的資料為正樣本，意思是若未訓練的資料則會判斷成負樣本，我們其實只要準備夠多的正樣本給AI訓練，再跟AOI判的結果取交集，就可以達到濾Overkill的效果，也因為正樣本相對好收集，因此Anomaly Detection的優點就是快速。
-2. 準備正樣本資料
+2. 將樣本切成六等份，進行AI訓練，增加檢出準確率\
+   ![messageImage_1773807316035](https://github.com/user-attachments/assets/89f47dff-9c50-448b-bb0d-236caa2ca417)
+3. 將AOI檢出的輪廓與AI預測的輪廓取交集，濾掉一部分的Overkill
+
+## 使用AI的Resnet50來準確預測每個Dies的類別，來濾掉另一部份的Overkill
+1. 準備正樣本、缺陷類別(凹陷、刮傷、髒污)各500個資料
+2. 將各個類別資料切成六等份進行AI訓練
+   ```c
+   train_dl_model (DLDataset, DLModelHandle, TrainParam, 0, TrainResults, TrainInfos, EvaluationInfos)
+   ```
+4. 將AI預測的Label
+
+
+
+
+
+
+
+
+   
