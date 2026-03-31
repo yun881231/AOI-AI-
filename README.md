@@ -41,13 +41,13 @@
   <img src="https://github.com/user-attachments/assets/5c806870-5f54-4bcb-8a94-95c2b765afe6" width="45%" , height="400"/>
 </p>
 
-## 使用AI的Resnet50來準確預測每個Dies的類別，來濾掉另一部份的Overkill
+## 使用AI的Resnet50來準確預測每個Dies的類別，以及濾掉另一部份的Overkill
 1. 準備正樣本、缺陷類別(凹陷、刮傷、髒污)各500個資料
 2. 將各個類別資料切成六等份進行AI訓練
    ```c
    train_dl_model (DLDataset, DLModelHandle, TrainParam, 0, TrainResults, TrainInfos, EvaluationInfos)
    ```
-4. 將AI預測的Label
+4. 將AI預測的Label，判斷ok標籤的等份則將Region改為空值，以及Label改為AI預測的標籤。
 
 
 
